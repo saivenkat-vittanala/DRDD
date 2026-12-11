@@ -21,10 +21,11 @@ const navigation = [
 ] as const;
 
 const books = [
+  { id: "featuredBook", title: "THE BANKRUPT WEALTHY STATE", description: "Asset Alchemy, Zero Taxes. Volume II: Systemic Execution & Sovereign Registries. Dr. R. Durgadoss." },
   { id: "brahmin", title: "THE BRAHMIN WARRIOR", description: "A fable that will change your life! A book that will provide answers to many daunting questions in the minds of every business exective today. A book that exquisitely weaves in many short stories, real events of the business world, quotes and anecdotes." },
   { id: "conquest", title: "THE CONQUEST OF THE EAST", description: "A tale of LOYALTY. DECEIT. STRATEGY. AND SACRIFICE , The Conquest Of The East - The Royal Crown Returns..." },
   { id: "indus", title: "THE INDUS CHALLENGE", description: "Humanity needs to be on the brink for the Nine Unknown Men to Reveal themselves and push us in the right direction. What was the origin of the Nine Unkown Men? How did they decode mysteries in the Chanakya era which even then were ancient? Coming soon the mythological thriller “The Indus Challenge”" },
-];
+] as const;
 
 function SocialLinks() {
   const social = [
@@ -102,10 +103,10 @@ function Index() {
         <section id="home-upcoming" className="site-container grid gap-8 py-[35px] md:grid-cols-[calc(41.6667%_-_21px)_1fr] md:gap-9">
           <a href="https://drdd.co.in/books.html" aria-label="The Bankrupt Wealthy State book" className="block self-start overflow-hidden border-[3px] border-edge"><img src={siteAssets.featuredBook} width={849} height={1041} loading="lazy" alt="The Bankrupt Wealthy State — Volume II book cover" className="h-auto w-full transition-transform duration-700 hover:scale-115" /></a>
           <div className="min-w-0 text-center">
-            <h1 className="mb-[34px] font-display text-3xl font-bold uppercase leading-[36px] tracking-[2.5px] text-primary md:text-[44px]">Previous Book: The Brahmin Warrior</h1>
+            <h1 className="mb-[34px] font-display text-3xl font-bold uppercase leading-[36px] tracking-[2.5px] text-primary md:text-[44px]">Previous Book: THE BANKRUPT WEALTHY STATE</h1>
             <h2 className="mb-5 mt-5 pt-5 font-display text-2xl font-semibold leading-[30px]">Trailer of the previous book by dr.dd</h2>
             <Trailer id="D9kK5DwPBPI" title="Trailer of the previous book by dr.dd" />
-            <p className="source-copy mt-7">The Brahmin Warrior - Aditya &amp; his mother were rescued from the slave market by a Sufi ascetic, who hands them over to Abdul gafoor, a Mughal commander. Aditya grows up to become the most skilful warrior in the army of the Hindu king hemu. But, can he be trusted? Find out in this action-packed page-turner."</p>
+            <p className="source-copy mt-7">THE BANKRUPT WEALTHY STATE — Asset Alchemy, Zero Taxes. Volume II: Systemic Execution &amp; Sovereign Registries. Dr. R. Durgadoss.</p>
           </div>
         </section>
 
@@ -114,8 +115,8 @@ function Index() {
             <h1 className="section-title text-center">BOOKS</h1>
             <img src={siteAssets.divider} alt="" width={539} height={77} loading="lazy" className="mx-auto mb-9 h-auto w-full max-w-[539px]" />
             <div className="grid gap-9 md:grid-cols-3">{books.map(book => <article key={book.id} className="min-w-0">
-              <a href={`https://drdd.co.in/books.html#${book.id}`} aria-label={book.title} className="group relative mx-auto block overflow-hidden focus-visible:outline-2 focus-visible:outline-primary">
-                <img src={siteAssets[book.id as "brahmin" | "conquest" | "indus"]} width={book.id === "indus" ? 360 : 410} height={book.id === "indus" ? 525 : 569} loading="lazy" alt={`${book.title} book cover`} className="h-auto w-full transition-transform duration-300 group-hover:scale-120" />
+              <a href={book.id === "featuredBook" ? "https://drdd.co.in/books.html" : `https://drdd.co.in/books.html#${book.id}`} aria-label={book.title} className="group relative mx-auto block overflow-hidden focus-visible:outline-2 focus-visible:outline-primary">
+                <img src={siteAssets[book.id]} width={book.id === "featuredBook" ? 849 : book.id === "indus" ? 360 : 410} height={book.id === "featuredBook" ? 1041 : book.id === "indus" ? 525 : 569} loading="lazy" alt={`${book.title} book cover`} className="h-auto w-full transition-transform duration-300 group-hover:scale-120" />
                 <div className="absolute inset-0 flex flex-col justify-center overflow-auto bg-primary/95 p-5 text-primary-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus:opacity-100 [@media(hover:none)]:relative [@media(hover:none)]:opacity-100">
                   <h3 className="mb-3 text-lg font-bold">{book.title}</h3><p className="text-sm leading-6">{book.description}</p>
                 </div>
