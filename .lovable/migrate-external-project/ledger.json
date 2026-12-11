@@ -1,40 +1,40 @@
 {
-  "source": "uploaded index_2.html and CSS.zip",
+  "source": "uploaded index_2.html and original live website https://drdd.co.in",
   "capabilities": [
     {
       "capability": "Homepage markup and text",
       "source": "index_2.html",
       "outcome": "React and Tailwind conversion",
       "status": "verified",
-      "next_action": "Exact appearance awaits missing CSS and images; desktop and mobile checked"
+      "next_action": null
     },
     {
       "capability": "Exact original styling",
-      "source": "CSS.zip (empty directory only)",
-      "outcome": "pending",
-      "status": "blocked",
-      "next_action": "User supplies CSS or original live URL"
+      "source": "https://drdd.co.in/css/main.css, base.css, media-queries.css, fonts.css",
+      "outcome": "Original colors, fonts, artwork, frames, spacing converted to Tailwind and semantic CSS",
+      "status": "verified",
+      "next_action": null
     },
     {
       "capability": "Original images, logo and popup artwork",
-      "source": "HTML images/ references; no image files supplied",
-      "outcome": "pending",
-      "status": "blocked",
-      "next_action": "User supplies images folder or original live URL"
+      "source": "https://drdd.co.in/images/",
+      "outcome": "Recovered original media and fonts to asset pointers; restored dismissible book popup and favicon",
+      "status": "verified",
+      "next_action": null
     },
     {
       "capability": "Additional pages",
       "source": "HTML links to about-me.html, books.html, events.html, media.html, contact.php, interview.html, disclaimer.html",
-      "outcome": "Original destinations retained; page contents not supplied",
-      "status": "blocked",
-      "next_action": "Supply linked pages if these should be converted"
+      "outcome": "Links point to the original live website; additional pages not converted in this homepage request",
+      "status": "preserved_external",
+      "next_action": null
     },
     {
       "capability": "Videos and social links",
       "source": "HTML YouTube and social URLs",
-      "outcome": "Preserve external destinations and embeds",
+      "outcome": "Original embeds and social links preserved; YouTube preview renders",
       "status": "partially_verified",
-      "next_action": "Five iframe embeds and original social destinations present; external playback not verified"
+      "next_action": "External playback not tested; Facebook plugin reports an external logging error"
     },
     {
       "capability": "Legacy analytics",

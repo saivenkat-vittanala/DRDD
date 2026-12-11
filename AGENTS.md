@@ -31,5 +31,6 @@ use the editor.
 
 ## Website conversion
 - Keep the supplied static homepage in `src/routes/index.tsx` with reusable presentation helpers and Tailwind v4 utilities; this preserves the source section order without legacy jQuery.
-- Keep color and typography tokens in `src/styles.css`; original source CSS can replace provisional styling without changing content.
+- Keep recovered source color, typography, and decorative background tokens in `src/styles.css`; Tailwind handles responsive layout without executing legacy CSS or jQuery.
+- Import original media through `src/lib/site-assets.ts` and CDN asset pointers; this centralizes recovered artwork without storing binary assets in the repository.
 - Do not fabricate missing source artwork or linked-page content; retain original destinations and track unavailable source files in `roadmap.md`.
