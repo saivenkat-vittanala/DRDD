@@ -100,11 +100,11 @@ function Index() {
         </section>
 
         <section id="home-upcoming" className="site-container grid gap-8 py-[35px] md:grid-cols-[calc(41.6667%_-_21px)_1fr] md:gap-9">
-          <a href="https://drdd.co.in/books.html" aria-label="The Brahmin Warrior book" className="block self-start overflow-hidden border-[3px] border-edge"><img src={siteAssets.brahmin} width={410} height={569} loading="lazy" alt="The Brahmin Warrior book cover" className="h-auto w-full transition-transform duration-700 hover:scale-115" /></a>
+          <a href="https://drdd.co.in/books.html" aria-label="The Bankrupt Wealthy State book" className="block self-start overflow-hidden border-[3px] border-edge"><img src={siteAssets.featuredBook} width={849} height={1041} loading="lazy" alt="The Bankrupt Wealthy State — Volume II book cover" className="h-auto w-full transition-transform duration-700 hover:scale-115" /></a>
           <div className="min-w-0 text-center">
             <h1 className="mb-[34px] font-display text-3xl font-bold uppercase leading-[36px] tracking-[2.5px] text-primary md:text-[44px]">Previous Book: The Brahmin Warrior</h1>
             <h2 className="mb-5 mt-5 pt-5 font-display text-2xl font-semibold leading-[30px]">Trailer of the previous book by dr.dd</h2>
-            <Trailer id="AGw-nAFglx4" title="Trailer of the previous book by dr.dd" />
+            <Trailer id="D9kK5DwPBPI" title="Trailer of the previous book by dr.dd" />
             <p className="source-copy mt-7">The Brahmin Warrior - Aditya &amp; his mother were rescued from the slave market by a Sufi ascetic, who hands them over to Abdul gafoor, a Mughal commander. Aditya grows up to become the most skilful warrior in the army of the Hindu king hemu. But, can he be trusted? Find out in this action-packed page-turner."</p>
           </div>
         </section>

@@ -7,6 +7,7 @@ import brahmin from "../assets/the-brahmin-warrior.jpg.asset.json";
 import conquest from "../assets/The-Conquest-of-the-East.jpg.asset.json";
 import indus from "../assets/book3.jpg.asset.json";
 import footerDivider from "../assets/footer-title-border.png.asset.json";
+import featuredBook from "../assets/bankrupt-wealthy-state-volume-2.jpeg.asset.json";
 
 export const siteAssets = {
   logo: logo.url,
@@ -18,4 +19,5 @@ export const siteAssets = {
   conquest: conquest.url,
   indus: indus.url,
   footerDivider: footerDivider.url,
+  featuredBook: featuredBook.url,
 };
