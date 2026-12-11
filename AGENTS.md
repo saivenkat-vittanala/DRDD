@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Website conversion
+- Keep the supplied static homepage in `src/routes/index.tsx` with reusable presentation helpers and Tailwind v4 utilities; this preserves the source section order without legacy jQuery.
+- Keep color and typography tokens in `src/styles.css`; original source CSS can replace provisional styling without changing content.
+- Do not fabricate missing source artwork or linked-page content; retain original destinations and track unavailable source files in `roadmap.md`.

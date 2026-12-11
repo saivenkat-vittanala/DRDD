@@ -81,14 +81,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Inspirational Books | Dr. Durgadoss" },
+      { name: "description", content: "Dr. Durgadoss — author, inspirational speaker and writer." },
+      { name: "author", content: "Dr. Durgadoss" },
+      { property: "og:title", content: "Inspirational Books | Dr. Durgadoss" },
+      { property: "og:description", content: "Dr. Durgadoss — author, inspirational speaker and writer." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:site", content: "@DrDurgadoss" },
     ],
     links: [
       {
