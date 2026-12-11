@@ -116,7 +116,7 @@ function Index() {
             <img src={siteAssets.divider} alt="" width={539} height={77} loading="lazy" className="mx-auto mb-9 h-auto w-full max-w-[539px]" />
             <div className="grid gap-9 md:grid-cols-3">{books.map(book => <article key={book.id} className="min-w-0">
               <a href={book.id === "featuredBook" ? "https://drdd.co.in/books.html" : `https://drdd.co.in/books.html#${book.id}`} aria-label={book.title} className="group relative mx-auto block overflow-hidden focus-visible:outline-2 focus-visible:outline-primary">
-                <img src={siteAssets[book.id]} width={book.id === "featuredBook" ? 849 : book.id === "indus" ? 360 : 410} height={book.id === "featuredBook" ? 1041 : book.id === "indus" ? 525 : 569} loading="lazy" alt={`${book.title} book cover`} className="h-auto w-full transition-transform duration-300 group-hover:scale-120" />
+                <img src={siteAssets[book.id]} width={book.id === "featuredBook" ? 849 : book.id === "indus" ? 360 : 410} height={book.id === "featuredBook" ? 1041 : book.id === "indus" ? 525 : 569} loading="lazy" alt={`${book.title} book cover`} className="aspect-[410/569] w-full object-cover transition-transform duration-300 group-hover:scale-120" />
                 <div className="absolute inset-0 flex flex-col justify-center overflow-auto bg-primary/95 p-5 text-primary-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus:opacity-100 [@media(hover:none)]:relative [@media(hover:none)]:opacity-100">
                   <h3 className="mb-3 text-lg font-bold">{book.title}</h3><p className="text-sm leading-6">{book.description}</p>
                 </div>
