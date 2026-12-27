@@ -5,6 +5,7 @@ import { ShareLinks, SiteFooter, SiteHeader, SocialLinks, Trailer } from "../com
 import { siteAssets } from "../lib/site-assets";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({ meta: [
     { title: "Inspirational Books | Dr. Durgadoss" },
     { name: "description", content: "DrDD is an inspirational author, speaker and writer with experience spanning over 25 years comprising of depth from industry and width into these inspirational books." },

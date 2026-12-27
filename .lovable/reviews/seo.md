@@ -1,10 +1,10 @@
 # SEO review
 
-1 finding is failing. This review covers SEO foundations; it is not a full content or keyword audit.
+The approved sitemap correction is complete and verified in the preview. Scanner verification of the published change remains pending. This review covers SEO foundations; it is not a full content or keyword audit.
 
 | Finding | Level | State |
 | --- | --- | --- |
-| Add a sitemap | low | failing |
+| Add a sitemap | low | fixed |
 | Home page is reachable | low | passing |
 | AI assistants can see your site as markdown | low | passing |
 | Search engines see your fully-rendered pages | low | passing |
@@ -14,8 +14,8 @@
 | Home page search metadata is set | low | passing |
 | Social preview basics are set | low | passing |
 
-The recommended correction is to add a sitemap listing the public pages you want search engines to discover, and reference it in the site's crawler rules. This helps page discovery but does not guarantee indexing or rankings.
+Added `/sitemap.xml` listing `https://www.drdd.co.in/` and `https://www.drdd.co.in/books.html`, and referenced it in `robots.txt` without changing existing crawler permissions. The sitemap follows the public routes automatically and omits unverified modification dates. Preview HTTP checks returned valid XML with status 200; all four routing and sitemap tests passed. Publish to make the correction available to search engines. This helps page discovery but does not guarantee indexing or rankings.
 
 Google Search Console data is unavailable here, so Google's indexing, crawl history, rankings and search clicks are unknown. Semrush also returned no data for drdd.co.in in its India database; that does not mean the site has no traffic.
 
-No pages or SEO settings have been changed.
+Page text and appearance are unchanged.

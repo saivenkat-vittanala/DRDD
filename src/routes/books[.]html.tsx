@@ -7,6 +7,7 @@ const title = "Buy Books by Dr. Durgadoss";
 const description = "Choose any of these books written by Dr. Durgadoss, with trailers and links to buy. Includes the new book The Bankrupt Wealthy State.";
 
 export const Route = createFileRoute("/books.html")({
+  staticData: { sitemap: true },
   head: () => ({ meta: [
     { title },
     { name: "description", content: description },
