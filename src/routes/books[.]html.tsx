@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShareLinks, SiteFooter, SiteHeader, Trailer } from "../components/site-chrome";
 import { books, type Book } from "../lib/books";
 import { siteAssets } from "../lib/site-assets";
+import { amazonAuthorUrl } from "../lib/amazon-links";
 
 const title = "Buy Books by Dr. Durgadoss";
 const description = "Choose any of these books written by Dr. Durgadoss, with trailers and links to buy. Includes the new book The Bankrupt Wealthy State.";
@@ -92,6 +93,7 @@ function Books() {
             </ol>
           </nav>
         </div>
+        <div className="pt-8 text-center"><a href={amazonAuthorUrl} target="_blank" rel="noopener noreferrer" className="inline-block border border-edge bg-primary px-6 py-4 font-display text-primary-foreground hover:underline">Visit my Amazon Author Page</a></div>
         <BookShelf />
         {books.map((book, index) => <BookDetails key={book.id} book={book} first={index === 0} />)}
       </main>

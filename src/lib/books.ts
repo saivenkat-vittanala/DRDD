@@ -1,4 +1,5 @@
 import { siteAssets } from "./site-assets";
+import { newBookAmazonUrl } from "./amazon-links";
 
 export type Book = {
   /** Anchor on /books.html; the original site's anchors are kept. */
@@ -31,7 +32,7 @@ export const books: readonly Book[] = [
     ],
     trailer: "D9kK5DwPBPI",
     buyLinks: [
-      { store: "Amazon", href: "https://www.amazon.com/dp/191752949X" },
+      { store: "Buy Now on Amazon", href: newBookAmazonUrl },
       { store: "Barnes & Noble", href: "https://shop.barnesandnoble.com/products/9781917529495" },
     ],
   },

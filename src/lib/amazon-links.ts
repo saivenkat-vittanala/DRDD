@@ -1,0 +1,2 @@
+export const newBookAmazonUrl = "https://www.amazon.in/dp/1917529481";
+export const amazonAuthorUrl = "https://www.amazon.in/stores/R.-Durgadoss/author/B077KW24HM?ref=ap_rdr&shoppingPortalEnabled=true";

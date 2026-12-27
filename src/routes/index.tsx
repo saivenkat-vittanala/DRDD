@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
 import { ShareLinks, SiteFooter, SiteHeader, SocialLinks, Trailer } from "../components/site-chrome";
 import { siteAssets } from "../lib/site-assets";
+import { amazonAuthorUrl, newBookAmazonUrl } from "../lib/amazon-links";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -31,8 +32,18 @@ function BookPromotion() {
     dialog?.showModal();
     return () => { dialog?.close(); };
   }, []);
-  return <dialog ref={dialogRef} aria-label="The Brahmin Warrior promotion" className="book-promotion" onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
-    <a href="https://amzn.to/32oMhYs" target="_blank" rel="noopener noreferrer" aria-label="Buy The Brahmin Warrior"><img src={siteAssets.popup} width={662} height={472} alt="The Brahmin Warrior — Buy Now — By Dr. Durgadoss" className="block h-auto w-full" /></a>
+  return <dialog ref={dialogRef} aria-label="The Bankrupt Wealthy State promotion" className="book-promotion" onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
+    <div className="footer-panel grid items-center gap-6 border-2 border-edge p-6 text-foreground sm:grid-cols-[1fr_1.2fr] sm:p-8">
+      <a href={newBookAmazonUrl} target="_blank" rel="noopener noreferrer" aria-label="Buy The Bankrupt Wealthy State"><img src={siteAssets.featuredBook} width={849} height={1041} fetchPriority="high" alt="The Bankrupt Wealthy State — Volume II book cover" className="mx-auto h-auto w-full max-w-[210px] cover-shadow sm:max-w-none" /></a>
+      <div className="text-center sm:text-left">
+        <p className="mb-3 font-display text-lg text-primary">NEW BOOK</p>
+        <h2 className="font-display text-2xl font-bold leading-9">THE BANKRUPT WEALTHY STATE</h2>
+        <p className="mt-4 text-lg">Asset Alchemy, Zero Taxes</p>
+        <p className="mt-3 text-sm leading-6">Volume II: Systemic Execution &amp; Sovereign Registries</p>
+        <p className="mt-4 font-display">By Dr. R. Durgadoss</p>
+        <a href={newBookAmazonUrl} target="_blank" rel="noopener noreferrer" className="mt-6 block border border-edge bg-primary px-5 py-4 text-center font-display font-bold text-primary-foreground hover:underline">Buy Now on Amazon</a>
+      </div>
+    </div>
     <button onClick={() => dialogRef.current?.close()} aria-label="Close promotion" className="absolute right-1 top-1 flex size-7 items-center justify-center rounded-full bg-footer/90 text-primary-foreground"><X size={18} /></button>
   </dialog>;
 }
@@ -53,6 +64,7 @@ function Index() {
             <p className="source-copy">Dr. R. Durgadoss (His associates call him Dr.DD) is an author, inspirational speaker and writer. Dr. DD was a consistent Top rank holder and gold medalist through out his academics. He is a Chartered-Cost-Management Accountant from both India and UK, with a Phd on Corporate Governance. Dr.DD has had a career spanning over two decades comprising of depth from industry and width from management consultancy as highlights.</p>
             <hr className="source-rule" />
             <div className="author-button"><a href="https://drdd.co.in/about-me.html" className="font-display text-[22px] font-bold text-primary-foreground">READ MORE </a></div>
+            <a href={amazonAuthorUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-block font-display text-lg text-primary underline">Visit my Amazon Author Page</a>
           </div>
         </section>
 
@@ -70,6 +82,7 @@ function Index() {
             <h2 className="mb-5 mt-5 pt-5 font-display text-2xl font-semibold leading-[30px]">Trailer of the previous book by dr.dd</h2>
             <Trailer id="D9kK5DwPBPI" title="Trailer of the previous book by dr.dd" />
             <p className="source-copy mt-7">THE BANKRUPT WEALTHY STATE — Asset Alchemy, Zero Taxes. Volume II: Systemic Execution &amp; Sovereign Registries. Dr. R. Durgadoss.</p>
+            <a href={newBookAmazonUrl} target="_blank" rel="noopener noreferrer" className="video-ribbon mt-6 inline-block px-8 py-5 text-lg text-primary-foreground hover:underline">Buy Now on Amazon</a>
           </div>
         </section>
 

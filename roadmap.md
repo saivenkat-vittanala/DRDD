@@ -6,3 +6,5 @@
 - [x] Rebuild books.html with all original books, the new book, shop links and trailers.
 - [ ] About Me, Events, Media, Contact, Interview and Disclaimer show "page not found" now the domain points here; originals are in the web archive. Waits on: user confirming they want them rebuilt.
 - [ ] The Bankrupt Wealthy State, Volume I is not listed. Waits on: user confirming it and sending the cover.
+- [x] Replace the homepage promotion and add the supplied Amazon book and author links.
+- [x] Create blogs.html with six selected original Blogger excerpts and check desktop/mobile navigation.

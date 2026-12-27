@@ -3,8 +3,8 @@ import { getRouter } from "@/router";
 import { sitemapStaticPaths, sitemapXML } from "@/lib/sitemap";
 
 describe("Public sitemap", () => {
-  it("lists the homepage and Books page, not the sitemap endpoint", () => {
-    expect(sitemapStaticPaths(getRouter())).toEqual(["/", "/books.html"]);
+  it("lists the homepage, Books and Blogs pages, not the sitemap endpoint", () => {
+    expect(sitemapStaticPaths(getRouter())).toEqual(["/", "/blogs.html", "/books.html"]);
   });
 
   it("uses the public domain and omits unverified modification dates", () => {
@@ -14,6 +14,7 @@ describe("Public sitemap", () => {
     expect(document.querySelector("parsererror")).toBeNull();
     expect(Array.from(document.querySelectorAll("loc"), (node) => node.textContent)).toEqual([
       "https://www.drdd.co.in/",
+      "https://www.drdd.co.in/blogs.html",
       "https://www.drdd.co.in/books.html",
     ]);
     expect(document.querySelector("lastmod")).toBeNull();
