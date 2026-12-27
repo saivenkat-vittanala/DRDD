@@ -12,4 +12,5 @@
 - [x] Create blogs.html with six selected original Blogger excerpts and check desktop/mobile navigation.
 - [x] Add the supplied Asset Alchemy article, its selected Volume II cover banner, and blog-card icons; check desktop and phone layouts.
 
-- [ ] Remove Events and Media from the header, replace Contact with Facebook, update footer links, and remove Google Plus icons; check and publish.
+- [ ] Remove Events and Media, keep CONTACT linked to Facebook, update footer links, and remove Google Plus icons; check and publish.
+- [ ] Move BLOGS into the main header menu and rename FACEBOOK to CONTACT while retaining its Facebook destination.

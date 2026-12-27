@@ -5,7 +5,7 @@ import { siteAssets } from "../lib/site-assets";
 
 const navigation = [
   ["HOME", "/"], ["ABOUT ME", "/about-me.html"], ["BOOKS", "/books.html"],
-  ["FACEBOOK", "https://www.facebook.com/DrDurgadoss"],
+  ["BLOGS", "/blogs.html"], ["CONTACT", "https://www.facebook.com/DrDurgadoss"],
 ] as const;
 
 export function SocialLinks() {
@@ -48,11 +48,10 @@ export function SiteHeader() {
         <nav id="main-navigation" aria-label="Main navigation" className={`${menuOpen ? "block" : "hidden"} col-span-2 lg:col-span-1 lg:block`}>
           <ul className="nav-frame flex flex-col px-5 font-display font-bold tracking-[1.5px] lg:flex-row lg:justify-center lg:px-6">{navigation.map(([name, href]) => {
             const className = "inline-block px-[9px] py-[17px] text-base leading-[38px] transition-colors hover:text-primary xl:text-lg";
-            return <li key={name}>{href === "/" || href === "/books.html" || href === "/about-me.html"
+            return <li key={name}>{href === "/" || href === "/books.html" || href === "/about-me.html" || href === "/blogs.html"
               ? <Link to={href} activeOptions={{ exact: true, includeHash: false }} activeProps={{ className: "text-accent" }} inactiveProps={{ className: "text-nav" }} className={className}>{name}</Link>
               : <a href={href} className={`${className} text-nav`}>{name}</a>}</li>;
           })}</ul>
-          <div className="mt-3 text-center"><Link to="/blogs.html" activeOptions={{ exact: true }} className="font-display text-sm font-bold tracking-wider text-primary hover:underline">BLOGS</Link></div>
         </nav>
       </div>
     </header>
