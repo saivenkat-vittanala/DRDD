@@ -8,3 +8,4 @@
 - [ ] The Bankrupt Wealthy State, Volume I is not listed. Waits on: user confirming it and sending the cover.
 - [x] Replace the homepage promotion and add the supplied Amazon book and author links.
 - [x] Create blogs.html with six selected original Blogger excerpts and check desktop/mobile navigation.
+- [x] Add the supplied Asset Alchemy article, its selected Volume II cover banner, and blog-card icons; check desktop and phone layouts.

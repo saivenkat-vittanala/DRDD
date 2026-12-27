@@ -1,9 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShareLinks, SiteFooter, SiteHeader } from "../components/site-chrome";
 import { siteAssets } from "../lib/site-assets";
+import { AssetAlchemyPost } from "../components/asset-alchemy-post";
+import { BookOpen, BriefcaseBusiness, Car, GraduationCap, HeartHandshake, Lightbulb } from "lucide-react";
 
 const title = "Blogs | Dr. Durgadoss";
-const description = "Selected excerpts from Dr. Durgadoss's blog on the Indian economy, entrepreneurship, leadership and personal growth. Read the full articles on Blogger.";
+const description = "Read Dr. Durgadoss's new article on Asset Alchemy and hidden balance-sheet wealth, plus selected blog excerpts on the economy, entrepreneurship and leadership.";
 export const Route = createFileRoute("/blogs.html")({
   staticData: { sitemap: true },
   head: () => ({ meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
@@ -18,6 +20,7 @@ const excerpts = [
   { title: "My Speech at Annamalai University - drdd", date: "19 September 2019", iso: "2019-09-19", path: "2019/09/my-speech-at-annamalai-university-drdd.html", text: "Count your blessings, not your curses. Convert the sparks of “possibilities” in you into flames of “achievements”" },
   { title: "#Auto sector in first gear.. How do accelerate? A micro approach", date: "11 September 2019", iso: "2019-09-11", path: "2019/09/auto-demand-micro-approach.html", text: "The govt can not solve all the industry problems. The industry has to strategically plan itself with a micro approach first. The govt can not go back to create jobless growth by once again creating speculative gains in the market such as real estate etc." },
 ] as const;
+const topicIcons = [HeartHandshake, Lightbulb, BriefcaseBusiness, BookOpen, GraduationCap, Car] as const;
 function Blogs() {
   return <div className="site-wrapper min-h-screen text-foreground">
     <ShareLinks path="/blogs.html" /><SiteHeader />
@@ -29,16 +32,18 @@ function Blogs() {
       </div>
       <div className="mx-auto max-w-3xl py-10 text-center">
         <h2 className="mb-4 font-display text-2xl font-bold text-primary">Thoughts, insights &amp; inspiration</h2>
-        <p className="inner-copy">Selected excerpts from my original blog. Each article retains its original publication date and links to the full post on Blogger.</p>
+        <p className="inner-copy">Read my latest article below, followed by selected excerpts from my original blog. The excerpts retain their original publication dates and link to the full posts on Blogger.</p>
         <a href="https://drdurgadoss.blogspot.com/" target="_blank" rel="noopener noreferrer" className="mt-5 inline-block text-primary underline">Visit the full blog archive</a>
       </div>
+      <AssetAlchemyPost />
       <div className="grid gap-8 pb-12 md:grid-cols-2">
-        {excerpts.map(post => <article key={post.path} aria-label={post.title} className="flex flex-col border border-edge bg-background/70 p-6 sm:p-8">
+        {excerpts.map((post, index) => { const Icon = topicIcons[index] ?? BookOpen; return <article key={post.path} aria-label={post.title} className="group flex flex-col border border-edge bg-background/70 p-6 transition-colors hover:border-primary focus-within:border-primary sm:p-8">
+          <div className="mb-5 flex items-center justify-between border-b border-edge pb-4 text-primary"><Icon size={30} aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:scale-110 motion-safe:group-focus-within:scale-110" /><span className="font-display text-xs tracking-wider">FROM THE BLOG</span></div>
           <time dateTime={post.iso} className="mb-4 text-sm text-nav">{post.date}</time>
           <h2 className="mb-5 font-display text-xl font-bold leading-8 text-primary"><a href={`https://drdurgadoss.blogspot.com/${post.path}`} target="_blank" rel="noopener noreferrer" className="hover:underline">{post.title}</a></h2>
           <blockquote className="inner-copy mb-6 flex-1">{post.text}</blockquote>
           <a href={`https://drdurgadoss.blogspot.com/${post.path}`} target="_blank" rel="noopener noreferrer" aria-label={`Read full article: ${post.title}`} className="self-start border border-edge bg-primary px-5 py-3 font-display text-sm text-primary-foreground hover:underline">Read full article →</a>
-        </article>)}
+        </article>; })}
       </div>
     </main><SiteFooter />
   </div>;
