@@ -5,7 +5,7 @@ import { siteAssets } from "../lib/site-assets";
 
 const navigation = [
   ["HOME", "/"], ["ABOUT ME", "/about-me.html"], ["BOOKS", "/books.html"],
-  ["EVENTS", "https://drdd.co.in/events.html"], ["MEDIA", "https://drdd.co.in/media.html"], ["CONTACT", "https://drdd.co.in/contact.php"],
+  ["FACEBOOK", "https://www.facebook.com/DrDurgadoss"],
 ] as const;
 
 export function SocialLinks() {
@@ -13,10 +13,9 @@ export function SocialLinks() {
     { name: "Facebook", href: "https://www.facebook.com/DrDurgadoss", icon: Facebook },
     { name: "Twitter", href: "https://twitter.com/DrDurgadoss", icon: Twitter },
     { name: "LinkedIn", href: "https://in.linkedin.com/in/dr-r-durgadoss-aiyer-294b7211", icon: Linkedin },
-    { name: "Google Plus", href: "https://plus.google.com/107697928973372364348", icon: null },
     { name: "YouTube", href: "https://www.youtube.com/user/DurgadossAiyer", icon: Youtube },
   ];
-  return <ul className="flex flex-wrap justify-center gap-1">{social.map(({ name, href, icon: Icon }) => <li key={name}><a className="flex h-7 w-8 items-center justify-center border border-primary-foreground bg-primary text-primary-foreground transition-colors hover:bg-primary-foreground hover:text-primary" href={href} target="_blank" rel="noopener noreferrer" aria-label={name}>{Icon ? <Icon size={14} /> : <span className="text-sm font-bold">g+</span>}</a></li>)}</ul>;
+  return <ul className="flex flex-wrap justify-center gap-1">{social.map(({ name, href, icon: Icon }) => <li key={name}><a className="flex h-7 w-8 items-center justify-center border border-primary-foreground bg-primary text-primary-foreground transition-colors hover:bg-primary-foreground hover:text-primary" href={href} target="_blank" rel="noopener noreferrer" aria-label={name}>{<Icon size={14} />}</a></li>)}</ul>;
 }
 
 export function Trailer({ id, title }: { id: string; title: string }) {
@@ -30,10 +29,9 @@ export function ShareLinks({ path }: { path: "/" | "/books.html" | "/blogs.html"
       <ul>{[
         { name: "facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`, icon: Facebook },
         { name: "twitter", href: `https://twitter.com/intent/tweet?url=${pageUrl}`, icon: Twitter },
-        { name: "google-plus", href: `https://plus.google.com/share?url=${pageUrl}`, icon: null },
         { name: "linkedin", href: `https://www.linkedin.com/shareArticle?mini=true&url=${pageUrl}`, icon: Linkedin },
         { name: "pinterest", href: `https://pinterest.com/pin/create/button/?url=${pageUrl}`, icon: null },
-      ].map(({ name, href, icon: Icon }) => <li key={name}><a href={href} target="_blank" rel="noopener noreferrer" aria-label={`share with: ${name}`} className={`share-${name} flex size-8 items-center justify-center text-primary-foreground`}>{Icon ? <Icon size={17} /> : <span className="font-bold">{name === "pinterest" ? "p" : "g+"}</span>}</a></li>)}</ul>
+      ].map(({ name, href, icon: Icon }) => <li key={name}><a href={href} target="_blank" rel="noopener noreferrer" aria-label={`share with: ${name}`} className={`share-${name} flex size-8 items-center justify-center text-primary-foreground`}>{Icon ? <Icon size={17} /> : <span className="font-bold">p</span>}</a></li>)}</ul>
     </aside>
   );
 }
@@ -68,7 +66,7 @@ export function SiteFooter() {
         <div className="footer-panel grid gap-10 p-5 md:grid-cols-3 lg:p-[50px]">
           <div><h3 className="footer-title">Like Me</h3><img src={siteAssets.footerDivider} alt="" width={294} height={17} loading="lazy" className="mb-5 h-auto w-full" /><iframe title="Dr Durgadoss Facebook page" src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FDrDurgadoss&tabs=timeline&width=340&height=500&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&appId=623124684515830" className="h-[285px] w-full border-0" loading="lazy" /></div>
           <div><h3 className="footer-title">Follow Me</h3><img src={siteAssets.footerDivider} alt="" width={294} height={17} loading="lazy" className="mb-5 h-auto w-full" /><a href="https://twitter.com/DrDurgadoss" target="_blank" rel="noopener noreferrer" className="text-sm text-nav hover:underline">Tweets by @DrDurgadoss</a></div>
-          <div><h3 className="footer-title">QUICK LINKS</h3><img src={siteAssets.footerDivider} alt="" width={294} height={17} loading="lazy" className="mb-5 h-auto w-full" /><ul className="footer-links space-y-3 text-sm tracking-wider">{[["HOME", "/"], ["ABOUT ME", "/about-me.html"], ["BLOG", "/blogs.html"], ["INTERVIEW", "https://drdd.co.in/interview.html"], ["DISCLAIMER", "https://drdd.co.in/disclaimer.html"]].map(([name, href]) => <li key={name}>{href === "/blogs.html" || href === "/about-me.html" ? <Link to={href} className="hover:underline">{name}</Link> : <a href={href} className="hover:underline">{name}</a>}</li>)}</ul><div className="mt-7"><SocialLinks /></div></div>
+          <div><h3 className="footer-title">QUICK LINKS</h3><img src={siteAssets.footerDivider} alt="" width={294} height={17} loading="lazy" className="mb-5 h-auto w-full" /><ul className="footer-links space-y-3 text-sm tracking-wider">{[["HOME", "/"], ["ABOUT ME", "/about-me.html"], ["BLOG", "/blogs.html"], ["BOOKS", "/books.html"]].map(([name, href]) => <li key={name}>{href === "/blogs.html" || href === "/about-me.html" || href === "/books.html" ? <Link to={href} className="hover:underline">{name}</Link> : <a href={href} className="hover:underline">{name}</a>}</li>)}</ul><div className="mt-7"><SocialLinks /></div></div>
         </div>
         <p className="pb-2 pt-6 text-[15px] font-semibold">Copyright © 2026. All Rights Reserved. Dr. DD.</p>
       </div>

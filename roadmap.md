@@ -11,3 +11,5 @@
 - [x] Replace the homepage promotion and add the supplied Amazon book and author links.
 - [x] Create blogs.html with six selected original Blogger excerpts and check desktop/mobile navigation.
 - [x] Add the supplied Asset Alchemy article, its selected Volume II cover banner, and blog-card icons; check desktop and phone layouts.
+
+- [ ] Remove Events and Media from the header, replace Contact with Facebook, update footer links, and remove Google Plus icons; check and publish.
