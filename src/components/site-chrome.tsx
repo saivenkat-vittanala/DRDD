@@ -4,7 +4,7 @@ import { Facebook, Linkedin, Menu, Twitter, Youtube, X } from "lucide-react";
 import { siteAssets } from "../lib/site-assets";
 
 const navigation = [
-  ["HOME", "/"], ["ABOUT ME", "https://drdd.co.in/about-me.html"], ["BOOKS", "/books.html"],
+  ["HOME", "/"], ["ABOUT ME", "/about-me.html"], ["BOOKS", "/books.html"],
   ["EVENTS", "https://drdd.co.in/events.html"], ["MEDIA", "https://drdd.co.in/media.html"], ["CONTACT", "https://drdd.co.in/contact.php"],
 ] as const;
 
@@ -23,7 +23,7 @@ export function Trailer({ id, title }: { id: string; title: string }) {
   return <iframe title={title} className="aspect-video w-full border-0 bg-muted" src={`https://www.youtube.com/embed/${id}`} loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />;
 }
 
-export function ShareLinks({ path }: { path: "/" | "/books.html" | "/blogs.html" }) {
+export function ShareLinks({ path }: { path: "/" | "/books.html" | "/blogs.html" | "/about-me.html" }) {
   const pageUrl = `https://drdd.co.in${path}`;
   return (
     <aside aria-label="Share this website" className="fixed left-0 top-1/4 z-10 hidden sm:block">
@@ -50,7 +50,7 @@ export function SiteHeader() {
         <nav id="main-navigation" aria-label="Main navigation" className={`${menuOpen ? "block" : "hidden"} col-span-2 lg:col-span-1 lg:block`}>
           <ul className="nav-frame flex flex-col px-5 font-display font-bold tracking-[1.5px] lg:flex-row lg:justify-center lg:px-6">{navigation.map(([name, href]) => {
             const className = "inline-block px-[9px] py-[17px] text-base leading-[38px] transition-colors hover:text-primary xl:text-lg";
-            return <li key={name}>{href === "/" || href === "/books.html"
+            return <li key={name}>{href === "/" || href === "/books.html" || href === "/about-me.html"
               ? <Link to={href} activeOptions={{ exact: true, includeHash: false }} activeProps={{ className: "text-accent" }} inactiveProps={{ className: "text-nav" }} className={className}>{name}</Link>
               : <a href={href} className={`${className} text-nav`}>{name}</a>}</li>;
           })}</ul>
@@ -68,7 +68,7 @@ export function SiteFooter() {
         <div className="footer-panel grid gap-10 p-5 md:grid-cols-3 lg:p-[50px]">
           <div><h3 className="footer-title">Like Me</h3><img src={siteAssets.footerDivider} alt="" width={294} height={17} loading="lazy" className="mb-5 h-auto w-full" /><iframe title="Dr Durgadoss Facebook page" src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FDrDurgadoss&tabs=timeline&width=340&height=500&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&appId=623124684515830" className="h-[285px] w-full border-0" loading="lazy" /></div>
           <div><h3 className="footer-title">Follow Me</h3><img src={siteAssets.footerDivider} alt="" width={294} height={17} loading="lazy" className="mb-5 h-auto w-full" /><a href="https://twitter.com/DrDurgadoss" target="_blank" rel="noopener noreferrer" className="text-sm text-nav hover:underline">Tweets by @DrDurgadoss</a></div>
-          <div><h3 className="footer-title">QUICK LINKS</h3><img src={siteAssets.footerDivider} alt="" width={294} height={17} loading="lazy" className="mb-5 h-auto w-full" /><ul className="footer-links space-y-3 text-sm tracking-wider">{[["HOME", "/"], ["ABOUT ME", "https://drdd.co.in/about-me.html"], ["BLOG", "/blogs.html"], ["INTERVIEW", "https://drdd.co.in/interview.html"], ["DISCLAIMER", "https://drdd.co.in/disclaimer.html"]].map(([name, href]) => <li key={name}>{href === "/blogs.html" ? <Link to="/blogs.html" className="hover:underline">{name}</Link> : <a href={href} className="hover:underline">{name}</a>}</li>)}</ul><div className="mt-7"><SocialLinks /></div></div>
+          <div><h3 className="footer-title">QUICK LINKS</h3><img src={siteAssets.footerDivider} alt="" width={294} height={17} loading="lazy" className="mb-5 h-auto w-full" /><ul className="footer-links space-y-3 text-sm tracking-wider">{[["HOME", "/"], ["ABOUT ME", "/about-me.html"], ["BLOG", "/blogs.html"], ["INTERVIEW", "https://drdd.co.in/interview.html"], ["DISCLAIMER", "https://drdd.co.in/disclaimer.html"]].map(([name, href]) => <li key={name}>{href === "/blogs.html" || href === "/about-me.html" ? <Link to={href} className="hover:underline">{name}</Link> : <a href={href} className="hover:underline">{name}</a>}</li>)}</ul><div className="mt-7"><SocialLinks /></div></div>
         </div>
         <p className="pb-2 pt-6 text-[15px] font-semibold">Copyright © 2026. All Rights Reserved. Dr. DD.</p>
       </div>

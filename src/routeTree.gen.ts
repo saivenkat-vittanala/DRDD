@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutMeDothtmlRouteImport } from './routes/about-me[.]html'
 import { Route as BlogsDothtmlRouteImport } from './routes/blogs[.]html'
 import { Route as BooksDothtmlRouteImport } from './routes/books[.]html'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -17,6 +18,11 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutMeDothtmlRoute = AboutMeDothtmlRouteImport.update({
+  id: '/about-me.html',
+  path: '/about-me.html',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogsDothtmlRoute = BlogsDothtmlRouteImport.update({
@@ -37,12 +43,14 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about-me.html': typeof AboutMeDothtmlRoute
   '/blogs.html': typeof BlogsDothtmlRoute
   '/books.html': typeof BooksDothtmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about-me.html': typeof AboutMeDothtmlRoute
   '/blogs.html': typeof BlogsDothtmlRoute
   '/books.html': typeof BooksDothtmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -50,20 +58,29 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about-me.html': typeof AboutMeDothtmlRoute
   '/blogs.html': typeof BlogsDothtmlRoute
   '/books.html': typeof BooksDothtmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/blogs.html' | '/books.html' | '/sitemap.xml'
+  fullPaths:
+    '/' | '/about-me.html' | '/blogs.html' | '/books.html' | '/sitemap.xml'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/blogs.html' | '/books.html' | '/sitemap.xml'
-  id: '__root__' | '/' | '/blogs.html' | '/books.html' | '/sitemap.xml'
+  to: '/' | '/about-me.html' | '/blogs.html' | '/books.html' | '/sitemap.xml'
+  id:
+    | '__root__'
+    | '/'
+    | '/about-me.html'
+    | '/blogs.html'
+    | '/books.html'
+    | '/sitemap.xml'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutMeDothtmlRoute: typeof AboutMeDothtmlRoute
   BlogsDothtmlRoute: typeof BlogsDothtmlRoute
   BooksDothtmlRoute: typeof BooksDothtmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -76,6 +93,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about-me.html': {
+      id: '/about-me.html'
+      path: '/about-me.html'
+      fullPath: '/about-me.html'
+      preLoaderRoute: typeof AboutMeDothtmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blogs.html': {
@@ -104,6 +128,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutMeDothtmlRoute: AboutMeDothtmlRoute,
   BlogsDothtmlRoute: BlogsDothtmlRoute,
   BooksDothtmlRoute: BooksDothtmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
