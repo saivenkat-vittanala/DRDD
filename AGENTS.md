@@ -34,3 +34,4 @@ use the editor.
 - Keep recovered source color, typography, and decorative background tokens in `src/styles.css`; Tailwind handles responsive layout without executing legacy CSS or jQuery.
 - Import original media through `src/lib/site-assets.ts` and CDN asset pointers; this centralizes recovered artwork without storing binary assets in the repository.
 - Do not fabricate missing source artwork or linked-page content; retain original destinations and track unavailable source files in `roadmap.md`.
+- Build recovered inner pages as routes that keep their original `.html` addresses, share the header, footer and share bar in `src/components/site-chrome.tsx`, and keep book details in `src/lib/books.ts`; old links keep working and each book is edited in one place.

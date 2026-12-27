@@ -24,9 +24,16 @@
     },
     {
       "capability": "Additional pages",
-      "source": "HTML links to about-me.html, books.html, events.html, media.html, contact.php, interview.html, disclaimer.html",
-      "outcome": "Links point to the original live website; additional pages not converted in this homepage request",
-      "status": "preserved_external",
+      "source": "HTML links to about-me.html, events.html, media.html, contact.php, interview.html, disclaimer.html",
+      "outcome": "Links lead to missing pages now that the domain serves this project; originals are in the web archive",
+      "status": "blocked",
+      "next_action": "Rebuild from the web archive when the user confirms"
+    },
+    {
+      "capability": "Books page",
+      "source": "web.archive.org copy of http://www.drdd.co.in/books.html (2026-03-16)",
+      "outcome": "Rebuilt at /books.html with the new book and trailers; Infibeam, Paytm, Rediff and NHM links dropped because they no longer open the book",
+      "status": "verified",
       "next_action": null
     },
     {

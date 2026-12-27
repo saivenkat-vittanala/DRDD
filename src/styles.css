@@ -30,8 +30,8 @@
  */
 
 @theme inline {
-  --font-display: "Cinzel", Georgia, serif;
-  --font-body: "Della Respira", Georgia, serif;
+  --font-display: "Cinzel", "Noto Serif Tamil", Georgia, serif;
+  --font-body: "Della Respira", "Noto Serif Tamil", Georgia, serif;
   --color-nav: var(--nav);
   --color-edge: var(--edge);
   --color-footer: var(--footer);
@@ -263,6 +263,29 @@
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
+}
+
+@utility page-title-panel {
+  background-image: url("/__l5e/assets-v1/cc16b32f-a43d-4b36-bdd5-94c8fc4fd6b0/quote-setion-bg.jpg");
+  background-position: center;
+  background-size: cover;
+  padding: 10px;
+  text-align: center;
+  border: 3px solid var(--edge);
+  box-shadow: 0 0 10px 0 var(--foreground);
+}
+
+@utility cover-shadow {
+  box-shadow: 0 0 10px 0 var(--foreground);
+}
+
+@utility inner-copy {
+  font-size: 18px;
+  line-height: 30px;
+  @media (width >= 768px) {
+    font-size: 20px;
+    text-align: justify;
+  }
 }
 
 @utility footer-panel {

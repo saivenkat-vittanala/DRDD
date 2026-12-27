@@ -8,6 +8,9 @@ import conquest from "../assets/The-Conquest-of-the-East.jpg.asset.json";
 import indus from "../assets/book3.jpg.asset.json";
 import footerDivider from "../assets/footer-title-border.png.asset.json";
 import featuredBook from "../assets/bankrupt-wealthy-state-volume-2.jpeg.asset.json";
+import shackles from "../assets/the-shackles-of-the-warrior.jpg.asset.json";
+import shacklesTamil from "../assets/the-shackles-of-the-warrior-tamil.jpg.asset.json";
+import saint from "../assets/a-saint-in-the-board-room.jpg.asset.json";
 
 export const siteAssets = {
   logo: logo.url,
@@ -20,4 +23,7 @@ export const siteAssets = {
   indus: indus.url,
   footerDivider: footerDivider.url,
   featuredBook: featuredBook.url,
+  shackles: shackles.url,
+  shacklesTamil: shacklesTamil.url,
+  saint: saint.url,
 };
