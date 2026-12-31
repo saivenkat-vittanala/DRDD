@@ -14,3 +14,6 @@
 
 - [ ] Remove Events and Media, keep CONTACT linked to Facebook, update footer links, and remove Google Plus icons; check and publish.
 - [ ] Move BLOGS into the main header menu and rename FACEBOOK to CONTACT while retaining its Facebook destination.
+
+- [x] Add and verify the worldwide availability announcement with the supplied banner and purchase links.
+- [x] Keep the original 307 × 307 announcement banner unchanged, as accepted by the user.

@@ -2,10 +2,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShareLinks, SiteFooter, SiteHeader } from "../components/site-chrome";
 import { siteAssets } from "../lib/site-assets";
 import { AssetAlchemyPost } from "../components/asset-alchemy-post";
+import { WorldwideBookPost } from "../components/worldwide-book-post";
 import { BookOpen, BriefcaseBusiness, Car, GraduationCap, HeartHandshake, Lightbulb } from "lucide-react";
 
 const title = "Blogs | Dr. Durgadoss";
-const description = "Read Dr. Durgadoss's new article on Asset Alchemy and hidden balance-sheet wealth, plus selected blog excerpts on the economy, entrepreneurship and leadership.";
+const description = "Discover worldwide availability of The Bankrupt Wealthy State, Volumes I and II, plus Dr. Durgadoss's Asset Alchemy article and selected blog excerpts.";
 export const Route = createFileRoute("/blogs.html")({
   staticData: { sitemap: true },
   head: () => ({ meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
@@ -32,9 +33,10 @@ function Blogs() {
       </div>
       <div className="mx-auto max-w-3xl py-10 text-center">
         <h2 className="mb-4 font-display text-2xl font-bold text-primary">Thoughts, insights &amp; inspiration</h2>
-        <p className="inner-copy">Read my latest article below, followed by selected excerpts from my original blog. The excerpts retain their original publication dates and link to the full posts on Blogger.</p>
+        <p className="inner-copy">Read my latest book announcement and article below, followed by selected excerpts from my original blog. The excerpts retain their original publication dates and link to the full posts on Blogger.</p>
         <a href="https://drdurgadoss.blogspot.com/" target="_blank" rel="noopener noreferrer" className="mt-5 inline-block text-primary underline">Visit the full blog archive</a>
       </div>
+      <WorldwideBookPost />
       <AssetAlchemyPost />
       <div className="grid gap-8 pb-12 md:grid-cols-2">
         {excerpts.map((post, index) => { const Icon = topicIcons[index] ?? BookOpen; return <article key={post.path} aria-label={post.title} className="group flex flex-col border border-edge bg-background/70 p-6 transition-colors hover:border-primary focus-within:border-primary sm:p-8">
